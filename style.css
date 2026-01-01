@@ -1,0 +1,809 @@
+/* Reset et styles de base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #0c2461, #1e3799, #4a69bd);
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* En-tête */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.logo i {
+    font-size: 3.5rem;
+    color: #ff9f43;
+    filter: drop-shadow(0 0 10px rgba(255, 159, 67, 0.7));
+}
+
+.logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    font-weight: 900;
+    background: linear-gradient(to right, #ff9f43, #ffda79);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.tagline {
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: #d1d8e0;
+    margin-top: 10px;
+}
+
+/* Section principale */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.game-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 20px;
+}
+
+/* Roulette */
+.roulette-section {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.roulette-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #ffda79;
+}
+
+.roulette-section h2 i {
+    color: #ff3838;
+}
+
+.roulette-wheel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Conteneur de la roulette */
+.wheel-container {
+    width: 350px;
+    height: 350px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* La roulette elle-même */
+.wheel {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #2c3e50, #1a252f);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        inset 0 0 20px rgba(0, 0, 0, 0.8),
+        0 0 30px rgba(0, 0, 0, 0.8);
+    border: 5px solid #1a252f;
+    transition: transform 3s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+/* Numéros sur la roulette */
+.number {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+    transform-origin: 160px 160px;
+    z-index: 1;
+}
+
+.number-zero {
+    background: #00b894;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+    z-index: 2;
+}
+
+/* Couleurs alternées pour les numéros */
+.number-red {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.number-black {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.number-green {
+    background: linear-gradient(135deg, #00b894, #00a085);
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+/* La balle de la roulette */
+.ball {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: radial-gradient(circle at 30% 30%, #fff, #ff9f43 70%, #e74c3c);
+    border-radius: 50%;
+    z-index: 10;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px rgba(255, 159, 67, 0.8);
+    transition: all 3s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+/* Centre de la roulette */
+.wheel-center {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: #ff3838;
+    border-radius: 50%;
+    z-index: 5;
+    box-shadow: 0 0 20px #ff3838;
+}
+
+/* Animation de rotation */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.spinning {
+    animation: spin 0.5s linear infinite;
+}
+
+.wheel-info {
+    text-align: center;
+}
+
+.result-display h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: #74b9ff;
+}
+
+.result-number {
+    font-size: 5rem;
+    font-weight: 900;
+    color: #ffda79;
+    text-shadow: 0 0 20px rgba(255, 218, 121, 0.7);
+    height: 100px;
+    width: 100px;
+    line-height: 100px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    border: 5px solid #ffda79;
+}
+
+.result-text {
+    font-size: 1.4rem;
+    font-weight: 700;
+    min-height: 30px;
+}
+
+/* Panneau de jeu */
+.game-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.wallet-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.wallet {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wallet h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #74b9ff;
+}
+
+.player-wallet h3 {
+    color: #55efc4;
+}
+
+.wallet-amount {
+    font-size: 2.2rem;
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.player-wallet .wallet-amount {
+    color: #55efc4;
+    text-shadow: 0 0 15px rgba(85, 239, 196, 0.5);
+}
+
+.bank-wallet .wallet-amount {
+    color: #ff7675;
+    text-shadow: 0 0 15px rgba(255, 118, 117, 0.5);
+}
+
+.wallet-label {
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* Formulaire de pari */
+.bet-form {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bet-form h3 {
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffda79;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #74b9ff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+select, input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #4a69bd;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+select:focus, input:focus {
+    outline: none;
+    border-color: #ff9f43;
+    box-shadow: 0 0 15px rgba(255, 159, 67, 0.5);
+}
+
+/* Styles améliorés pour le sélecteur de pari */
+#bet-type {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 20px;
+    padding-right: 45px;
+    cursor: pointer;
+}
+
+#bet-type::-ms-expand {
+    display: none;
+}
+
+/* Pour le dropdown ouvert dans différents navigateurs */
+#bet-type option {
+    background-color: #1e3799;
+    color: white;
+    padding: 12px;
+    font-size: 1.1rem;
+}
+
+.amount-input {
+    position: relative;
+}
+
+.input-hint {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-top: 5px;
+    display: block;
+}
+
+.amount-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.amount-btn {
+    flex: 1;
+    padding: 12px;
+    background: #4a69bd;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.amount-btn:hover {
+    background: #6a89cc;
+    transform: translateY(-3px);
+}
+
+.current-bet {
+    background: rgba(74, 105, 189, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.bet-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.bet-info span {
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.bet-info strong {
+    font-size: 1.4rem;
+    color: #ffda79;
+}
+
+/* Bouton spin */
+.spin-btn {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(to right, #ff9f43, #ff3838);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(255, 57, 56, 0.4);
+}
+
+.spin-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255, 57, 56, 0.6);
+    background: linear-gradient(to right, #ffaf53, #ff4848);
+}
+
+.spin-btn:active {
+    transform: translateY(-2px);
+}
+
+.spin-btn:disabled {
+    background: #636e72;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Info jeu */
+.game-info {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.game-info h4 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #74b9ff;
+}
+
+.game-info ul {
+    list-style: none;
+    padding-left: 5px;
+}
+
+.game-info li {
+    margin-bottom: 10px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.game-info li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #ffda79;
+    font-size: 1.5rem;
+}
+
+.rule-win {
+    color: #55efc4;
+    font-weight: 700;
+}
+
+.rule-lose {
+    color: #ff7675;
+    font-weight: 700;
+}
+
+/* Historique */
+.history-section {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.history-section h3 {
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffda79;
+}
+
+.history-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+thead {
+    background: rgba(74, 105, 189, 0.5);
+}
+
+th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 700;
+    color: #ffda79;
+}
+
+tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background 0.3s;
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+td {
+    padding: 15px;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 50px 20px;
+    color: #aaa;
+}
+
+.empty-history i {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.empty-history p {
+    font-size: 1.2rem;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.copyright {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+/* Modal */
+.result-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s;
+}
+
+.result-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1e3799, #0c2461);
+    width: 90%;
+    max-width: 600px;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+    transform: translateY(50px);
+    transition: transform 0.5s;
+}
+
+.result-modal.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    padding: 25px 30px;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header h2 {
+    font-size: 1.8rem;
+    color: #ffda79;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2.5rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s;
+}
+
+.close-modal:hover {
+    color: #ff9f43;
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.result-icon {
+    text-align: center;
+    font-size: 5rem;
+    margin-bottom: 30px;
+}
+
+.result-details {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.result-details p {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.result-value {
+    font-weight: 700;
+    color: #ffda79;
+}
+
+.modal-result {
+    text-align: center;
+    font-size: 1.8rem !important;
+    font-weight: 900 !important;
+    margin-top: 20px !important;
+    margin-bottom: 0 !important;
+    padding-top: 20px;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-wallets {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.modal-wallet {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-wallet span {
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.modal-wallet strong {
+    font-size: 1.5rem;
+    color: #55efc4;
+}
+
+.modal-wallet:last-child strong {
+    color: #ff7675;
+}
+
+.modal-footer {
+    padding: 0 30px 30px;
+    text-align: center;
+}
+
+.play-again-btn {
+    padding: 18px 40px;
+    background: linear-gradient(to right, #55efc4, #00b894);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.play-again-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 184, 148, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .game-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .roulette-wheel {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo h1 {
+        font-size: 2.5rem;
+    }
+    
+    .roulette-wheel {
+        flex-direction: column;
+    }
+    
+    .wheel-container {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .wheel {
+        width: 280px;
+        height: 280px;
+    }
+    
+    .wallet-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .current-bet {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .modal-wallets {
+        flex-direction: column;
+    }
+    
+    #bet-type {
+        font-size: 1rem;
+        padding: 12px;
+    }
+}

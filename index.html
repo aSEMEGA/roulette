@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino Royal - Roulette</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête du casino -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-dice"></i>
+                <h1>Casino Royal</h1>
+            </div>
+            <p class="tagline">L'élégance du jeu à son apogée</p>
+        </header>
+
+        <!-- Section principale avec la roulette -->
+        <main class="main-content">
+            <div class="game-container">
+                <div class="roulette-section">
+                    <h2><i class="fas fa-circle"></i> Roulette Française</h2>
+                    <div class="roulette-wheel">
+                        <div class="wheel-container">
+                            <div class="wheel" id="roulette-wheel">
+                                <!-- Les numéros seront ajoutés par JavaScript -->
+                            </div>
+                            <div class="ball" id="roulette-ball"></div>
+                            <div class="wheel-center"></div>
+                        </div>
+                        <div class="wheel-info">
+                            <div class="result-display">
+                                <h3>Dernier résultat</h3>
+                                <div class="result-number" id="last-result">0</div>
+                                <div class="result-text" id="result-text">Prêt à jouer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zone de jeu -->
+                <div class="game-panel">
+                    <div class="wallet-section">
+                        <div class="wallet player-wallet">
+                            <h3><i class="fas fa-wallet"></i> Votre Porte-monnaie</h3>
+                            <div class="wallet-amount" id="player-wallet">100 000 FCFA</div>
+                            <div class="wallet-label">(100 en milliers)</div>
+                        </div>
+                        <div class="wallet bank-wallet">
+                            <h3><i class="fas fa-university"></i> Banque Casino</h3>
+                            <div class="wallet-amount" id="bank-wallet">0 FCFA</div>
+                            <div class="wallet-label">(0 en milliers)</div>
+                        </div>
+                    </div>
+
+                    <!-- Formulaire de pari -->
+                    <div class="bet-form">
+                        <h3><i class="fas fa-edit"></i> Votre Pari</h3>
+                        <div class="form-group">
+                            <label for="bet-type"><i class="fas fa-list"></i> Type de pari</label>
+                            <select id="bet-type">
+                                <option value="pair">Pair</option>
+                                <option value="impair">Impair</option>
+                                <!-- Les nombres de 1 à 36 seront générés par JavaScript -->
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bet-amount"><i class="fas fa-coins"></i> Mise (en milliers de FCFA)</label>
+                            <div class="amount-input">
+                                <input type="number" id="bet-amount" min="1" max="100" value="10">
+                                <span class="input-hint">1 = 1 000 FCFA</span>
+                            </div>
+                            <div class="amount-buttons">
+                                <button class="amount-btn" data-amount="5">5</button>
+                                <button class="amount-btn" data-amount="10">10</button>
+                                <button class="amount-btn" data-amount="25">25</button>
+                                <button class="amount-btn" data-amount="50">50</button>
+                            </div>
+                        </div>
+                        
+                        <div class="current-bet">
+                            <div class="bet-info">
+                                <span>Votre pari:</span>
+                                <strong id="current-bet-type">Pair</strong>
+                            </div>
+                            <div class="bet-info">
+                                <span>Votre mise:</span>
+                                <strong id="current-bet-amount">10 000 FCFA</strong>
+                            </div>
+                        </div>
+                        
+                        <button id="spin-button" class="spin-btn">
+                            <i class="fas fa-play"></i> FAIRE TOURNER LA ROULETTE
+                        </button>
+                        
+                        <div class="game-info">
+                            <h4><i class="fas fa-info-circle"></i> Règles du jeu</h4>
+                            <ul>
+                                <li><span class="rule-win">Gain x35</span> si le numéro exact est tiré</li>
+                                <li><span class="rule-win">Gain x2</span> si Pair/Impair correspond</li>
+                                <li><span class="rule-lose">Perte totale</span> si le 0 est tiré (sauf pari sur le 0)</li>
+                                <li>La mise est perdue dans tous les autres cas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historique des parties -->
+            <div class="history-section">
+                <h3><i class="fas fa-history"></i> Historique des tours</h3>
+                <div class="history-container">
+                    <table id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Tour</th>
+                                <th>Votre pari</th>
+                                <th>Mise</th>
+                                <th>Résultat</th>
+                                <th>Gain/Perte</th>
+                                <th>Votre solde</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body">
+                            <!-- L'historique sera rempli par JavaScript -->
+                        </tbody>
+                    </table>
+                    <div class="empty-history" id="empty-history">
+                        <i class="fas fa-clock"></i>
+                        <p>Aucun tour joué pour le moment</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Jeu réservé aux adultes. Jouez de manière responsable.</p>
+            <p class="copyright">© 2023 Casino Royal - Tous droits réservés</p>
+        </footer>
+    </div>
+
+    <!-- Message de résultat (modal) -->
+    <div class="result-modal" id="result-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Résultat du tour</h2>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="result-icon" id="modal-icon">
+                    <!-- L'icône sera ajoutée par JavaScript -->
+                </div>
+                <div class="result-details">
+                    <p>Numéro tiré : <span class="result-value" id="modal-number">0</span></p>
+                    <p>Votre pari : <span class="result-value" id="modal-bet">Pair</span></p>
+                    <p>Votre mise : <span class="result-value" id="modal-amount">10 000 FCFA</span></p>
+                    <p class="modal-result" id="modal-result">Résultat</p>
+                </div>
+                <div class="modal-wallets">
+                    <div class="modal-wallet">
+                        <span>Votre porte-monnaie :</span>
+                        <strong id="modal-player-wallet">100 000 FCFA</strong>
+                    </div>
+                    <div class="modal-wallet">
+                        <span>Banque du casino :</span>
+                        <strong id="modal-bank-wallet">0 FCFA</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="play-again-btn" id="play-again">Jouer à nouveau</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
